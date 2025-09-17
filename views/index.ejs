@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-6">
+  <div class="w-full max-w-3xl">
+
+    <!-- Task Form -->
+    <form action="/create" method="POST" class="bg-gray-800 shadow-lg rounded-xl p-6 mb-8">
+      <div class="flex flex-col gap-4">
+        <input 
+          type="text" 
+          name="title" 
+          placeholder="Title goes here.." 
+          required
+          class="px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+        <textarea 
+          name="details" 
+          placeholder="Write your task details here..." 
+          required
+          class="px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        ></textarea>
+        <button 
+          type="submit" 
+          class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-semibold transition"
+        >
+          Create Task
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Task List -->
+    <div class="tasks flex gap-4 flex-wrap">
+        <% if ( files.length > 0) { %>
+        <%  files.forEach(function(val) { %>
+            <div class="task w-72 px-4 py-4 rounded-md bg-gray-800 shadow">
+                <h1 class="text-white text-xl font-semibold mb-2"><%= val %></h1>
+
+                <div class="flex w-full justify-between">
+                    <a href="/files/<%= val%>" class="text-blue-500 inline-block hover:underline">Read More</a>
+                    <a class="text-zinc-600 inline-block hover:underline" href="/edit/<%= val %>"> Edit file name</a>
+                </div>
+                
+            </div>
+        <% }) %>
+        <% } else { %>
+        <h3 class="text-zinc-600 text-lg">No tasks yet.</h3>
+        <% } %>
+   </div>
+
+  </div>
+</body>
+</html>
